@@ -1,0 +1,285 @@
+/* ===============================
+   GLOBAL
+================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #111;
+    color: #fff;
+    font-size: 1rem;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ===============================
+   APP LAYOUT
+================================ */
+.app {
+    display: flex;
+    height: 100%;
+    width: 100%;
+}
+
+/* ===============================
+   SIDEBAR
+================================ */
+.sidebar {
+    width: 25%;
+    min-width: 220px;
+    max-width: 350px;
+    background: #0a0a0a;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #222;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.5);
+    /* ensure scrolling works for overflowing content */
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+}
+
+/* ===============================
+   CHANNEL BUTTONS
+================================ */
+.channels {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Sticky section heading for channels */
+.channels h4 {
+    margin-bottom: 0.5rem;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+    position: sticky;
+    top: 0;
+    background: #0a0a0a;
+    z-index: 5;
+    padding-top: 0.3rem;
+}
+
+/* Individual channel buttons */
+.channels button {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 0.5rem;
+    background: #1b1b1b;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 0.5rem;
+    font-size: clamp(0.85rem, 1.8vw, 1rem);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.channels button:hover {
+    background: #2e2e2e;
+}
+
+.channels button.active {
+    background: #0d6efd;
+    box-shadow: 0 0 12px #0d6efdaa;
+    color: #fff;
+}
+
+/* Scrollable container for channels */
+.channels.scrollable {
+    max-height: 40vh; /* adjust as needed */
+    overflow-y: auto;
+    padding-right: 0.3rem;
+    scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+.channels.scrollable::-webkit-scrollbar {
+    width: 6px;
+}
+
+.channels.scrollable::-webkit-scrollbar-thumb {
+    background: #0d6efd;
+    border-radius: 3px;
+}
+
+.channels.scrollable::-webkit-scrollbar-track {
+    background: #151821;
+}
+
+/* ===============================
+   EPG (PROGRAM GUIDE)
+================================ */
+.epg {
+    flex: 1;
+    overflow-y: auto;
+    margin-top: 1rem;
+    border-top: 1px solid #222;
+    padding-top: 0.5rem;
+}
+
+.epg h3 {
+    text-align: center;
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
+.epg ul {
+    list-style: none;
+    padding: 0;
+}
+
+.epg li {
+    background: #1c1c1c;
+    padding: 0.6rem 0.8rem;
+    margin-bottom: 0.5rem;
+    border-radius: 0.5rem;
+    font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.epg li .time {
+    font-size: clamp(0.65rem, 1.2vw, 0.75rem);
+    opacity: 0.7;
+    min-width: 90px;
+}
+
+.epg li .title {
+    font-weight: 600;
+    flex: 1;
+    padding-left: 0.5rem;
+}
+
+.epg li.current {
+    background: #0d6efd;
+    color: #fff;
+    box-shadow: 0 0 8px #0d6efd88;
+}
+
+/* ===============================
+   PLAYER
+================================ */
+.main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    background: #0e0e0e;
+}
+
+.player-card {
+    width: 100%;
+    max-width: 1200px;
+    position: relative;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+}
+
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; /* 16:9 Aspect Ratio */
+}
+
+video,
+audio {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0.75rem;
+    background: #000;
+    object-fit: cover;
+}
+
+/* LIVE INDICATOR */
+.live-indicator {
+    position: absolute;
+    top: 0.6rem;
+    left: 0.6rem;
+    background: #ff3b3b;
+    padding: 0.3rem 0.6rem;
+    border-radius: 0.4rem;
+    font-size: clamp(0.65rem, 1.5vw, 0.75rem);
+    font-weight: 600;
+    z-index: 10;
+    text-shadow: 0 0 3px #000;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 900px) {
+    .sidebar {
+        width: 30%;
+    }
+}
+
+@media (max-width: 700px) {
+    .app {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        max-height: 35vh;
+        padding: 0.5rem;
+        overflow-y: scroll; /* scroll works on small screens */
+    }
+
+    .main {
+        padding: 0.5rem;
+    }
+
+    .video-wrapper {
+        padding-top: 56.25%;
+    }
+}
+
+@media (max-width: 500px) {
+    .channels button {
+        font-size: clamp(0.7rem, 3vw, 0.85rem);
+        padding: 0.5rem;
+    }
+
+    .logo {
+        font-size: clamp(1rem, 4vw, 1.3rem);
+    }
+
+    .epg li {
+        font-size: clamp(0.7rem, 2.5vw, 0.8rem);
+        padding: 0.4rem;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .epg li .time {
+        font-size: clamp(0.6rem, 2vw, 0.7rem);
+        min-width: auto;
+        margin-bottom: 2px;
+    }
+}

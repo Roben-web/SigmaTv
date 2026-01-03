@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sigma Stream</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">Sigma Stream</div>
+
+    <!-- TV CHANNELS (AUTO-GENERATED) -->
+    <div class="channels scrollable">
+      <h4>TV Channels</h4>
+      <!-- JS injects buttons here -->
+    </div>
+
+    <!-- RADIO CHANNELS (AUTO-GENERATED) -->
+    <div class="channels">
+      <h4>Radio</h4>
+      <!-- JS injects buttons here -->
+    </div>
+
+    <!-- EPG -->
+    <div class="epg">
+      <h3>Program Guide</h3>
+      <ul id="epgList"></ul>
+    </div>
+  </aside>
+
+  <!-- MAIN PLAYER -->
+  <main class="main">
+    <div class="player-card">
+      <div class="live-indicator">🔴 LIVE</div>
+
+      <div class="video-wrapper">
+        <video id="tvPlayer" controls autoplay></video>
+        <audio id="radioPlayer" controls autoplay style="display:none"></audio>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.4.0/dist/hls.min.js"></script>
+<script src="data.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

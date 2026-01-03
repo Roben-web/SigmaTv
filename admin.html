@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sigma Stream – Admin Panel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="admin-container">
+  <h1>📡 Sigma Stream – Admin Panel</h1>
+
+  <label for="serviceSelect">Service</label>
+  <select id="serviceSelect" size="10"></select>
+
+
+  <!-- STREAM URL -->
+  <h3 id="streamLabel">TV Stream URL</h3>
+  <input id="streamInput" type="text" placeholder="Enter stream URL">
+  <button onclick="saveStream()">Save Stream</button>
+
+  <hr>
+
+  <h3>Program Schedule (EPG)</h3>
+  <div id="epgEditor"></div>
+
+  <div class="epg-form">
+    <input id="start" type="time">
+    <input id="end" type="time">
+    <input id="title" type="text" placeholder="Program title">
+    <button onclick="addProgram()">Add Program</button>
+  </div>
+</div>
+
+<script src="../data.js"></script>
+<script src="admin.js"></script>
+
+</body>
+</html>

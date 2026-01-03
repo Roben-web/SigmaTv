@@ -1,0 +1,18 @@
+{
+  "channel1": [
+    { "start": "08:00", "end": "10:00", "title": "Morning News" },
+    { "start": "10:00", "end": "12:00", "title": "Cooking Show" }
+  ],
+  "channel2": [
+    { "start": "13:00", "end": "15:00", "title": "Afternoon Talk" },
+    { "start": "15:00", "end": "17:00", "title": "Evening Sports" }
+  ],
+  "channel3": [
+    { "start": "18:00", "end": "20:00", "title": "Prime Time News" },
+    { "start": "20:00", "end": "22:00", "title": "Movie Night" }
+  ],
+  "radio1": [
+    { "start": "12:00", "end": "13:00", "title": "Radio Hits" },
+    { "start": "17:00", "end": "18:00", "title": "Classic Hits" }
+  ]
+}

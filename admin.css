@@ -1,0 +1,253 @@
+/* ===============================
+   GLOBAL
+================================ */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #0f1115;
+    color: #ffffff;
+    font-family: "Segoe UI", Arial, sans-serif;
+    padding: 24px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ===============================
+   ADMIN CONTAINER
+================================ */
+.admin-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #0c0f14;
+    border: 1px solid #1f2430;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* ===============================
+   HEADINGS
+================================ */
+h1 {
+    font-size: 26px;
+    margin-bottom: 18px;
+    color: #0d6efd;
+    text-align: center;
+}
+
+h3 {
+    margin-top: 22px;
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #e5e7eb;
+}
+
+/* ===============================
+   FORM ELEMENTS
+================================ */
+label {
+    display: block;
+    margin-top: 16px;
+    font-size: 13px;
+    color: #9ca3af;
+}
+
+input,
+select {
+    width: 100%;
+    max-width: 420px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #2a2d34;
+    background: #151821;
+    color: #ffffff;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+    color: #6b7280;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.25);
+}
+
+/* ===============================
+   SERVICE SELECT (CHANNEL LIST)
+================================ */
+#serviceSelect {
+    max-width: 420px;
+    max-height: 260px;
+    overflow-y: auto;
+    background: #151821;
+    border-radius: 10px;
+    padding: 6px;
+}
+
+#serviceSelect option {
+    padding: 6px;
+}
+
+#serviceSelect option:checked {
+    background: #0d6efd;
+    color: #ffffff;
+}
+
+/* Scrollbar */
+#serviceSelect::-webkit-scrollbar {
+    width: 6px;
+}
+
+#serviceSelect::-webkit-scrollbar-thumb {
+    background: #0d6efd;
+    border-radius: 4px;
+}
+
+#serviceSelect::-webkit-scrollbar-track {
+    background: #111;
+}
+
+/* ===============================
+   BUTTONS
+================================ */
+button {
+    margin-top: 8px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: none;
+    background: #0d6efd;
+    color: #ffffff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+    background: #0b5ed7;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* ===============================
+   DIVIDER
+================================ */
+hr {
+    margin: 28px 0;
+    border: none;
+    border-top: 1px solid #242833;
+}
+
+/* ===============================
+   EPG EDITOR
+================================ */
+#epgEditor {
+    margin-top: 12px;
+    max-width: 640px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+/* Scrollbar */
+#epgEditor::-webkit-scrollbar {
+    width: 6px;
+}
+
+#epgEditor::-webkit-scrollbar-thumb {
+    background: #374151;
+    border-radius: 4px;
+}
+
+#epgEditor .epg-row {
+    background: #181c25;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#epgEditor span {
+    font-size: 13px;
+    color: #9ca3af;
+    min-width: 110px;
+}
+
+#epgEditor strong {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    color: #e5e7eb;
+}
+
+/* Delete Button */
+#epgEditor button {
+    background: #dc3545;
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 6px;
+}
+
+#epgEditor button:hover {
+    background: #bb2d3b;
+}
+
+/* ===============================
+   EPG ADD FORM
+================================ */
+.epg-form {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 640px;
+}
+
+.epg-form input {
+    flex: 1;
+    min-width: 120px;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 600px) {
+    body {
+        padding: 16px;
+    }
+
+    .admin-container {
+        padding: 16px;
+    }
+
+    input,
+    select {
+        max-width: 100%;
+    }
+
+    .epg-form {
+        flex-direction: column;
+    }
+
+    #epgEditor .epg-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #epgEditor span {
+        min-width: 100%;
+        margin-bottom: 4px;
+    }
+}
